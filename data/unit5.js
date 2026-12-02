@@ -1,0 +1,140 @@
+(window.UNITS = window.UNITS || []).push({
+  id: "u5", no: 5, short: "3D Printing",
+  title: "3D Printing Techniques",
+  syllabus: "Introduction, Classifications – SLA, SGC, SLS, LENS, FDM, LOM, MJM, PLT, SLM – Biomedical applications.",
+  partA: "3–5 of 20 MCQs", partB: "Q25 (8 marks, either/or) + Part C (15 marks) – almost always a process question",
+  sections: [
+    { id: "u5-sls", title: "Selective Laser Sintering (SLS) – principle, parameters, materials", priority: 1, asked: ["N25 (15m)", "M26 (15m)", "MCQ ×3"],
+      why: "15-mark Part C in the last two papers. Very likely again.",
+      points: [
+        "**Principle:** a **CO₂ laser** hits a thin layer of **powdered material**; temperature rises to the point of sintering/melting so particles **bond to each other and to the previous layer**. Parts are built layer by layer; a **roller** spreads each new powder layer.",
+        "**Sinter bonding:** particles are heated above the **glass-transition temperature** (material starts to soften) – joins powder without going fully liquid, avoiding distortion from molten flow.",
+        "**Steps:** (1) part cylinder at layer height; leveling roller applies powder from feed cylinder. (2) laser raster-scans and heats the cross-section (bottom first). (3) part cylinder lowers by one layer. (4) next layer scanned and bonded. (5) repeat to top. (6) post-curing if required; loose powder removed.",
+        "**Process parameters:** laser power & wavelength, scan speed, hatch/scan spacing, **layer thickness**, powder-bed (pre-heat) temperature, particle size, build atmosphere (nitrogen), part orientation.",
+        "**Materials:** nylon, wax, polycarbonate, **metal, ceramic**, elastomer powders (DTM Corporation).",
+        "**Advantages:** large variety of materials; short build time; **no support structure needed** (powder supports part); no post-curing; good functional strength.",
+        "**Disadvantages:** expensive running cost; toxic gases generated; surface smoothness limited; powder heat-up / part cool-down time.",
+        "**Applications:** visual models, functional testing, patterns for soft tooling and casting, direct metal moulds, small batch production, hearing-aid shells.",
+        "**For a metal medical implant (Nov 2025 15-marker, supplement):** SLS/SLM of Ti-6Al-4V or CoCr from CT-based CAD → porous structure for bone ingrowth. **Challenges:** residual stress/warping, porosity, rough surface, powder cost & purity, support removal, post-heat-treatment, biocompatibility certification, sterilization, dimensional accuracy."
+      ]},
+    { id: "u5-lom", title: "Laminated Object Manufacturing (LOM)", priority: 1, asked: ["J25 (15m)", "M26 (15m)", "MCQ"],
+      why: "15-mark Part C in two of four papers (together with SLS in May 2026).",
+      points: [
+        "**Representative:** Helisys. **Principle:** sheets of material (paper, plastic, ceramic, composite) are bonded by a **heated roller** and cut to the contour of each cross-section by a **laser (25 or 50 W CO₂)**.",
+        "**Pre-processing:** STL from CAD; LomSlice software slices the model. **Building:** laser cuts contour, cross-hatches the surrounding waste into small **tiles**; platform lowers, new sheet advances from the roll; platform rises and heated roller laminates the sheet to the stack; encoder measures stack height and feeds it back to LomSlice.",
+        "**Steps:** (1) sheet bonded to block with heat & pressure (roll to take-up roll). (2) laser traces current contour (only contours – more efficient than full raster). (3) outside areas cross-hatched for removal. (4) repeat to the top layer. (5) decubing – remove tiles. (6) seal with sealant (moisture).",
+        "**Process parameters:** laser power (25–50 W), cutting speed, **sheet thickness (= layer thickness)**, roller temperature & pressure, cross-hatch size, adhesive coating.",
+        "**Materials:** paper (most common), plastic, ceramic, composite sheets.",
+        "**Advantages:** relatively high speed; no post-curing; **no support structure**; simple; low cost material.",
+        "**Disadvantages:** must be post-processed immediately (moisture); difficult for complex/hollow parts; **fire hazard**; waste material; weak thin walls.",
+        "**Applications:** visual representation, concept models, patterns for sand casting.",
+        "**Sketch:** feed roll → heated roller → stack on platform → laser + optics → take-up roll."
+      ]},
+    { id: "u5-fdm", title: "Fused Deposition Modelling (FDM)", priority: 1, asked: ["N24 (15m)", "M26 (8m)", "MCQ ×2"],
+      why: "15-mark in Nov 2024, 8-mark in May 2026 – next one is probably FDM-flavoured.",
+      points: [
+        "**Representative:** Stratasys. **Principle:** a long **filament of wax or thermoplastic** is melted in a heated work head and **extruded** onto the existing part; it cold-welds to the cooler surface in about **0.1 s**.",
+        "Work head moves in **X–Y** for each layer then up one layer in **Z**; part is built from the base up. Two spools/nozzles: **build material** and **support material** on a foam base.",
+        "**Parameters:** nozzle & bed temperature, **layer thickness**, extrusion (print) speed, raster angle/width, infill density, nozzle diameter, build orientation.",
+        "**Materials:** thermoplastics – **ABS, PLA**, wax, elastomers, polycarbonate; **MABS (methyl-methacrylate ABS)** is suitable for medical applications.",
+        "**Advantages:** clean, simple, easy to operate, office friendly; good variety of materials; mid-range cost/performance.",
+        "**Disadvantages:** relatively low accuracy; **poor strength in the vertical (Z) direction**; slow for mass production; supports needed.",
+        "**Applications:** conceptual models; fit, form & functional tests; patterns for investment casting.",
+        "**MCQ:** FDM = ‘Fused Deposition Modelling’ – the technology that uses polymer in filament form."
+      ]},
+    { id: "u5-process", title: "Rapid-prototyping process chain, classification & STL file", priority: 1, asked: ["J25 (8m)", "N25 (8m)", "N24 (8m)", "MCQs ×4"],
+      why: "Basic-process / classification / importance questions appear in every paper; STL MCQs are standard.",
+      points: [
+        "**Additive manufacturing (AM):** automatic process making objects (parts, prototypes, tools) **directly from CAD models without cutters, tools or fixtures** specific to the geometry. Also called layer-by-layer manufacturing, 3-D printing. Traditional methods: near-net-shape (casting, moulding, forging) and **subtractive** (machining, grinding, cutting) – additive is NOT subtractive.",
+        "**Basic RP process (5 steps):** (1) 3-D CAD model → (2) convert to **STL** → (3) **slicing** into thin layers → (4) layer-by-layer **building** → (5) **post-processing** (cleaning, support removal, post-curing, finishing). Sequence: **3D CAD data → CAD solid model → STL file → RP prototype.**",
+        "**Classification by raw-material state:** **Liquid-based** – SLA, SGC; **Powder-based** – SLS, 3DP, LENS, SLM; **Solid-based** – LOM, FDM, PLT, MJM (as per the slides; wire/sheet/pellet forms).",
+        "**Importance of RP in manufacturing (N24):** shorter lead time, early design-error detection, better visualisation, concurrent engineering, low-volume customization, tooling and medical models.",
+        "**RP applications:** (1) **Design** – confirm design quickly, early error detection, mass-property computation; (2) **Engineering analysis & planning** – aesthetics comparison, wind-tunnel testing, stress analysis, pre-production parts; (3) **Tooling & manufacturing.**",
+        "**STL file:** triangular representation of a 3-D surface; each facet = **unit normal + 3 vertices (12 numbers)**; extension *.stl*; **ASCII** (readable, larger) or **binary** (compact); normal points outward, vertices listed counter-clockwise (right-hand rule); ignores points, lines, curves, colour & layers. STL is the standard input for RP.",
+        "**3-D printing / slicing:** converting the STL into layer-by-layer data is called **slicing**."
+      ]},
+    { id: "u5-sla", title: "Stereolithography Apparatus (SLA)", priority: 1, asked: ["M26 (MCQ)", "N25 (MCQ)", "N24 (MCQ)"],
+      why: "Most repeated MCQ topic of the unit (‘liquid photopolymer cured by UV laser’).",
+      points: [
+        "**First commercial RP machine** (Charles Hull, late 1980s). Uses **photo-reactive resin** (liquid photopolymer in a **vat**) that solidifies under UV laser.",
+        "**Steps:** (1) photopolymer in liquid bath. (2) elevator platform one layer below the surface. (3) **UV laser** scans the cross-section (starting at bottom). (4) platform lowers one layer so liquid flows over. (5) repeat to the top. (6) **post-curing** in a UV oven.",
+        "**Data:** layer 0.076–0.50 mm; scan speed ≈ 500–2500 mm/s; software modules: 3Dverify, View, Merge, Vista (support generation), Part Manager, Slice, Converge.",
+        "**Advantages:** round-the-clock operation, good accuracy and surface finish, wide range of materials, small to large builds. **Disadvantages:** needs **support structures**, post-processing and post-curing, resin handling.",
+        "**Applications:** concept models, casting patterns (investment/sand), medical models, tooling, aligner moulds."
+      ]},
+    { id: "u5-mjm-plt", title: "Multi-Jet Modelling (MJM) & Paper Lamination Technology (PLT)", priority: 2, asked: ["N24 (MJM 8m, PLT 8m)", "N25 (MCQ)"],
+      why: "Each was an 8-marker in Nov 2024; PLT also an MCQ in Nov 2025.",
+      points: [
+        "**MJM (3D Systems ThermoJet):** phase-change printing in 3-D; a print head with **352 jets** in a linear array deposits **thermopolymer (wax-like)** while moving in X–Y; platform lowers (Z) for the next layer. Fast, office-friendly, good surface; weak parts.",
+        "**PLT (Kira Solid Centre, formerly SAHP):** photocopy principle + mechanical layering. A laser printer prints the section pattern with **resin powder** on plain paper; sheets are aligned and bonded in a **flat hot-plate press** (no laser, no roller); a computerized **cutter plotter** cuts the contour. Plain-paper model.",
+        "**PLT advantages:** flatness, smooth surface, **25% harder than equivalent wood**, no extra support (supported by own material), office-friendly. **Disadvantages:** layer thickness fixed by paper, thin walls unsuitable, internal voids impossible in one build, labour-intensive support removal, accuracy affected by cutter, plotter, temperature & humidity (shrinks on cooling, expands in humidity).",
+        "**PLT applications:** automobile, electric machines, camera & office-automation components, concept and visualization models. **Technique:** stacking and bonding layers of paper to create a 3-D object."
+      ]},
+    { id: "u5-sgc", title: "Solid Ground Curing (SGC, Cubital)", priority: 2, asked: ["MCQ ×1 (not liquid-based confusion)"],
+      why: "Occasional MCQ; also a 3-mark piece of any ‘liquid-based systems’ answer.",
+      points: [
+        "Like SLA it cures photopolymer layer by layer, but the **entire layer** is exposed at once through an **optical mask** (UV lamp, 2–3 s per layer) instead of a scanning laser.",
+        "**Steps:** coat resin → print negative image on glass plate (mask) → UV flood exposure → clean mask → vacuum unused liquid → fill cavities with **melted wax** → chilled plate solidifies wax → **milling disk** flattens layer → lower and repeat.",
+        "**Advantages:** parallel processing (cost –25 to 50%), **self-supporting** (wax = support), good accuracy, little shrinkage. **Disadvantages:** large space, wax stuck in corners, waste shavings, noisy."
+      ]},
+    { id: "u5-lens-slm", title: "LENS and Selective Laser Melting (SLM) – metal AM", priority: 1, asked: ["N25 (LENS 8m)", "N24/M26 (SLM MCQ)"],
+      why: "LENS was an 8-marker in Nov 2025 and SLM is a recurring MCQ (‘metal parts by melting and fusing powders’ = SLM). Slides carry only the heading, so these notes are supplemented from standard AM references.",
+      supplement: true,
+      points: [
+        "**LENS (Laser Engineered Net Shaping, Sandia / Optomec):** a high-power laser (Nd:YAG / fibre, 0.5–4 kW) focuses on a metal substrate to create a **molten pool**; **metal powder is blown through nozzles** into the pool by inert gas (argon); the head/table moves in X–Y–Z to deposit each layer; the chamber is filled with argon to stop oxidation. It is a **directed-energy deposition** process.",
+        "**LENS materials:** stainless steel, Ti-6Al-4V, Inconel/nickel alloys, tool steel, copper alloys; can grade composition (functionally graded materials).",
+        "**LENS advantages:** fully dense near-net-shape metal parts; **repair of worn/damaged parts** (turbine blades, moulds); graded materials. **Disadvantages:** rough surface, residual stress, expensive, needs machining.",
+        "**LENS applications:** aerospace repair, tooling, biomedical (porous Ti implants).",
+        "**SLM (Selective Laser Melting):** like SLS but the laser **fully melts** metal powder (Ti-6Al-4V, CoCr, 316L, Al) in an inert atmosphere; layers ~20–100 µm; yields **near-100% dense** parts. Needs **supports** and stress relief. Most **suitable for metal parts by melting and fusing metal powders**.",
+        "**SLM biomedical applications:** patient-specific implants (cranial, mandibular, acetabular cups, dental crowns/bridges), porous scaffolds for bone ingrowth, surgical instruments."
+      ]},
+    { id: "u5-3dp", title: "3-D Printing (binder jetting, MIT) & biomedical applications", priority: 2, asked: ["N24 (RP for biomedical 8m)", "M26 (3DP in automotive 8m)"],
+      why: "Closes the unit; ‘RP system for biomedical applications’ and ‘3-D printing in automotive’ were both 8-markers.",
+      points: [
+        "**3-D Printing (first developed at MIT):** powder spread by roller from the feed box; an **inkjet head prints liquid binder** on the powder to form each cross-section; build piston lowers; repeat; loose powder (which supports overhangs) vacuumed away. **Advantages:** no support needed, fast, low material cost, colour output. **Disadvantages:** limited resolution/surface finish, fragile parts, limited materials. Used for **jewellery casting patterns** and concept models.",
+        "**Biomedical applications of RP/AM:** anatomical models for surgical planning (CT/MRI → STL → SLA/FDM), custom implants & prostheses (SLM/SLS Ti, CoCr), surgical guides (dental, orthopaedic), hearing-aid shells (SLS/SLA), aligner moulds (SLA), tissue-engineering scaffolds. **Best-fit systems:** SLA (accuracy), SLS/SLM (functional/metal), FDM-MABS (medical grade).",
+        "**3-D printing in automotive (example answer):** concept & design-review models (SLA), functional prototypes of intake manifolds/dashboards (SLS/FDM), sand-casting patterns & cores (3DP/LOM), jigs & fixtures, tooling inserts (SLM), custom/low-volume parts, spare parts for classic cars scanned by RE."
+      ]}
+  ],
+  questions: [
+    { q: "Discuss with a schematic diagram the working principle, process parameters and materials of Selective Laser Sintering (SLS) and Laminated Object Manufacturing (LOM) systems.", marks: 15, asked: ["M26", "J25 (LOM)", "N25 (SLS)"], prob: "Very high", refs: ["u5-sls", "u5-lom"],
+      outline: ["Draw SLS: laser, scanner, powder bed, roller, feed & part cylinders.", "SLS 6 steps, parameters, materials, pros/cons.", "Draw LOM: roll, heated roller, laser, platform.", "LOM steps, parameters, materials, pros/cons.", "Comparison table."] },
+    { q: "Explain the working principle, process parameters and materials of Fused Deposition Modelling (FDM) with a schematic diagram.", marks: 15, asked: ["N24"], prob: "Very high", refs: ["u5-fdm"],
+      outline: ["Diagram: spools, heated nozzle, XY head, support & build material, Z platform.", "Principle + 0.1 s cold-weld.", "Parameters & materials (ABS, MABS).", "Advantages/disadvantages/applications."] },
+    { q: "Explain the working principle and process parameters of SLS for manufacturing a medical metal implant; indicate the challenges (10) + RE in aerospace (5).", marks: 15, asked: ["N25"], prob: "High", refs: ["u5-sls", "u5-lens-slm", "u4-industry"],
+      outline: ["SLS/SLM principle with sketch.", "Implant workflow CT→STL→SLM.", "Challenges list.", "Aerospace 5 marks."] },
+    { q: "Explain briefly about the Fused Deposition Modelling system.", marks: 8, asked: ["M26"], prob: "High", refs: ["u5-fdm"], outline: ["Principle & sketch.", "Materials.", "Pros/cons & applications."] },
+    { q: "Explain the Laser Engineered Net Shaping (LENS) process.", marks: 8, asked: ["N25"], prob: "High", refs: ["u5-lens-slm"], outline: ["Directed-energy deposition with sketch.", "Laser, powder nozzles, argon chamber, X–Y–Z.", "Materials & applications (repair).", "Pros/cons."] },
+    { q: "Explain the concept of Paper Lamination Technology (PLT).", marks: 8, asked: ["N24"], prob: "Medium", refs: ["u5-mjm-plt"], outline: ["Photocopy principle, hot-plate press, cutter plotter.", "Advantages/disadvantages.", "Applications."] },
+    { q: "What is Multijet Modelling (MJM)? Explain briefly.", marks: 8, asked: ["N24"], prob: "Medium", refs: ["u5-mjm-plt"], outline: ["ThermoJet phase-change printing.", "352-jet head, X–Y and Z.", "Material & applications."] },
+    { q: "Explain the basic process of rapid prototyping / the classification of RPT based on technology / current techniques and materials.", marks: 8, asked: ["J25 ×2", "N25", "N24 (importance)"], prob: "Very high", refs: ["u5-process"], outline: ["CAD → STL → slice → build → post-process.", "Liquid / powder / solid classification with examples & materials.", "Applications."] },
+    { q: "Discuss the applications of 3-D printing in automotive industries with an example / suitable RP system for biomedical applications.", marks: 8, asked: ["M26", "N24"], prob: "Medium", refs: ["u5-3dp"], outline: ["List applications.", "Pick an RP system (SLA / SLS / SLM) with justification.", "Example: aligner moulds / custom implant / manifold prototype."] }
+  ],
+  mcqs: [
+    { q: "Which 3-D printing technology can use polymer material in the form of filament?", o: ["Fused Deposition Modelling", "Fixed Development Modelling", "Fusion Development Modelling", "Future Development Modelling"], a: 0, e: "FDM extrudes thermoplastic filament.", tag: "PYQ M26" },
+    { q: "Which technology is particularly suitable for metal parts by melting and fusing metal powders?", o: ["Multi-jet Modelling", "Solid Ground Curing", "Selective Laser Melting", "LOM / Paper Lamination"], a: 2, e: "SLM fully melts metal powder.", tag: "PYQ ×2" },
+    { q: "Which technology uses a liquid photopolymer cured layer by layer by a UV laser?", o: ["FDM", "Selective Laser Sintering", "Direct Energy Deposition", "Stereolithography Apparatus"], a: 3, e: "SLA.", tag: "PYQ ×2" },
+    { q: "Which additive technology uses powdered material sintered together by a laser to form a solid object?", o: ["Solid Ground Curing", "Selective Laser Sintering", "Multi-jet Modelling", "Paper Lamination Technology"], a: 1, e: "SLS.", tag: "PYQ ×3" },
+    { q: "Which technique stacks and bonds layers of paper to create a 3-D object?", o: ["Stereolithography", "Solid Ground Curing", "Laser Engineered Net Shaping", "Paper Lamination Technology"], a: 3, e: "PLT (LOM is similar but uses a laser).", tag: "PYQ N25" },
+    { q: "The raw material used in stereolithography is ______.", o: ["Metal powders", "Photopolymer vat (liquid resin)", "Ceramic powder", "Titanium alloys"], a: 1, e: "Photo-reactive resin.", tag: "PYQ N25" },
+    { q: "Which is NOT a liquid-based RP system?", o: ["Solid Ground Curing", "Stereolithography Apparatus", "Laminated Object Manufacturing", "Solid Object UV-Laser Printer"], a: 2, e: "LOM is solid (sheet) based.", tag: "PYQ N24" },
+    { q: "Choose the correct sequence to generate a prototype using RPT.", o: ["3D CAD data – CAD solid model – STL file – RP prototype", "CAD solid model – 3D CAD data – RP prototype – STL file", "STL file – 3D CAD data – CAD solid model – RP prototype", "3D CAD data – STL file – CAD solid model – RP prototype"], a: 0, e: "CAD → STL → RP.", tag: "PYQ N24" },
+    { q: "The STL file translates part geometry from the CAD system to ______.", o: ["The RP system", "CNC milling", "CMM machine", "Faro arm"], a: 0, e: "STL is the CAD-to-RP interface.", tag: "PYQ N24" },
+    { q: "Which is NOT a subtractive process?", o: ["Additive manufacturing", "Drilling", "Milling", "Grinding"], a: 0, e: "Additive builds up.", tag: "PYQ J25" },
+    { q: "3-D printing can be called ______.", o: ["Layer-by-layer manufacturing", "2-D printing", "1-D printing", "Grinding"], a: 0, e: "Additive / layer manufacturing.", tag: "PYQ J25" },
+    { q: "Converting STL data into layer-by-layer data in an RP system is called ______.", o: ["Printing", "Slicing", "Merging", "Mirroring"], a: 1, e: "Slicing.", tag: "PYQ ×2" },
+    { q: "The suitable file format for an RP system is ______.", o: ["Stereolithography (STL)", "Drawing file", "STEP file", "IGES file"], a: 0, e: "STL.", tag: "PYQ J25" },
+    { q: "Which RP method exposes the whole layer at once through a mask?", o: ["SLA", "SGC", "SLS", "FDM"], a: 1, e: "Solid Ground Curing uses an optical mask and UV lamp.", tag: "Notes" },
+    { q: "Which RP system needs no support structure because wax or powder supports the part?", o: ["SGC / SLS / 3DP", "SLA", "FDM", "None"], a: 0, e: "SGC (wax), SLS and 3DP (powder).", tag: "Notes" },
+    { q: "The laser used in LOM is typically ______.", o: ["25–50 W CO₂", "10 kW fibre", "Gamma laser", "He-Ne"], a: 0, e: "Only contours are cut.", tag: "Notes" },
+    { q: "In FDM, the extrudate cold-welds to the part in about ______.", o: ["0.1 s", "10 s", "1 min", "1 h"], a: 0, e: "Fast solidification.", tag: "Notes" },
+    { q: "Which RP system is invented by Charles Hull?", o: ["SLA", "FDM", "LOM", "MJM"], a: 0, e: "First commercial RP machine.", tag: "Notes" },
+    { q: "ThermoJet MJM print head contains ______ jets.", o: ["100", "352", "1000", "10"], a: 1, e: "Linear array of 352 jets.", tag: "Notes" },
+    { q: "An STL facet is defined by ______.", o: ["A unit normal and three vertices", "Two points", "Colour and layer", "A curve and a line"], a: 0, e: "12 numbers per facet.", tag: "Notes" },
+    { q: "Which MABS-based RP material is suited to medical applications?", o: ["FDM material", "SLA resin only", "LOM paper", "Wax only"], a: 0, e: "Methyl-methacrylate ABS in FDM.", tag: "Notes" },
+    { q: "Which is a disadvantage of SLA?", o: ["Needs support and post-curing", "No accuracy", "Very low material range", "Cannot make complex shapes"], a: 0, e: "Supports + post-curing.", tag: "Notes" },
+    { q: "The process in which a binder is printed onto a powder bed is called ______.", o: ["3-D Printing (binder jetting)", "LOM", "FDM", "SLA"], a: 0, e: "MIT 3DP.", tag: "Notes" },
+    { q: "LENS delivers material as ______.", o: ["Metal powder blown into a laser melt pool", "Paper sheets", "Liquid resin", "Wax"], a: 0, e: "Directed-energy deposition.", tag: "Supplement" },
+    { q: "Glass-transition temperature in SLS sinter bonding is the temperature where the material ______.", o: ["Begins to soften from solid to jelly-like", "Vapourises", "Freezes", "Becomes magnetic"], a: 0, e: "Particles fuse without fully melting.", tag: "Notes" }
+  ]
+});

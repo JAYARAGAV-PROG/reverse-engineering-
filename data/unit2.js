@@ -1,0 +1,137 @@
+(window.UNITS = window.UNITS || []).push({
+  id: "u2", no: 2, short: "Hardware & Software",
+  title: "Reverse Engineering – Hardware and Software",
+  syllabus: "Classification of measuring devices, Contact Methods, Non-Contact Methods – Optical, Non-optical and Transmissive Techniques, Destructive Method, RE Software Classification, RE Phases, Fundamental RE Operations.",
+  partA: "4–6 of 20 MCQs", partB: "Q22 (8 marks, either/or) + Part C (15 marks) possible",
+  sections: [
+    { id: "u2-classification", title: "Classification of measuring devices (contact / non-contact / destructive)", priority: 1, asked: ["N24 (15m)", "J25", "N25"],
+      why: "3 of 4 papers: either an 8-marker or the 15-mark Part C. Master the tree + one sketch.",
+      points: [
+        "RE hardware is used for **data acquisition** (collecting geometric data of a physical object). Output = **2-D cross-sectional images and point clouds**.",
+        "Three main technologies: **Contact, Non-contact, Destructive.**",
+        "**Contact:** touch-trigger probe (point-to-point), analogue scanning probe (continuous), hard probe, CMM, CNC machines, FARO arm.",
+        "**Non-contact:** **Optical** – laser scanning (active), photogrammetry (passive stereo), triangulation, structured light, sheet-of-light, interferometry (moiré), time-of-flight, camera systems. **Non-optical** – sound/ultrasound & magnetic (time-delay of signal). **Transmissive** – CT, MRI.",
+        "**Destructive:** CNC milling removes thin slices of resin-embedded part; each slice is imaged by CCD.",
+        "Final outputs of the RE chain: **polygons** or **NURBS** surfaces."
+      ],
+      table: { head: ["Feature", "Contact", "Non-contact", "Destructive"], rows: [
+        ["Principle", "Mechanical probe touches surface", "Light / sound / magnetic energy reflected or transmitted", "Part is sliced away layer by layer"],
+        ["Accuracy", "High", "Good, lower than contact", "Good"],
+        ["Speed", "Slow (point by point)", "Fast – millions of points", "Very slow"],
+        ["Soft parts", "Distorted by probe", "No problem", "n/a – part is destroyed"],
+        ["Colour / shiny / transparent", "Insensitive", "Problem (may need powder coat)", "Not an issue"],
+        ["Example", "CMM, FARO arm", "Laser scanner, CT, structured light", "CNC milling + CCD"]
+      ]}
+    },
+    { id: "u2-contact", title: "Contact methods – CMM, probes, FARO arm", priority: 1, asked: ["N24", "M26 (FARO case)", "MCQs ×4"],
+      why: "‘Choose the contact method’ is a Part A MCQ every year; FARO arm was a May 2026 case study.",
+      points: [
+        "Contact methods use sensing devices with **mechanical arms, CMMs and CNC machines** to digitize a surface.",
+        "**Two data-collection techniques:** (i) **point-to-point sensing** with touch-trigger probes installed on a CMM; (ii) **analogue sensing** with scanning probes (continuous deflection output combined with machine position).",
+        "**Hard probe:** operator manually touches, lets machine settle, signals CMM to record; software compensates for tip diameter; low-to-medium accuracy; repeatability depends on operator.",
+        "**Touch-trigger probe:** most common on CMMs; generates an electronic signal (LED + beep) each time it touches the part; can rotate, accepts many styli; **calibrated spherical tip – recalibrate after probe change or collision.**",
+        "**CMM probe designs:** (1) touch-trigger/discrete point, (2) displacement-measuring/scanning, (3) proximity/non-contact.",
+        "**FARO arm (portable CMM):** 6 or 7 rotary joints (like an articulated robot arm), encoder at each joint tracks tip; reach up to **20 ft**; used for large/awkward equipment, complex profiles, features that are hard to measure by hand; can be interfaced with laser tracker or theodolite for larger pieces.",
+        "**Gantry CMM:** floor used as table; probe or laser scanner mounted on gantry (e.g. DEA, accuracy 0.0002″ over 150″×100″×100″).",
+        "**Advantages:** high accuracy, low cost, can measure deep slots/pockets, insensitive to colour/transparency, no reflection treatment, vertical faces scan well, tiny details replicated.",
+        "**Disadvantages:** slow data collection; soft objects distorted by probe."
+      ]},
+    { id: "u2-optical", title: "Non-contact optical techniques (laser, photogrammetry, triangulation, structured light, TOF, moiré)", priority: 1, asked: ["J25", "M26", "N24 (15m)"],
+      why: "Common 8-marker (‘discuss any one optical technique’) and part of the 15-marker on contact + non-contact types.",
+      points: [
+        "**Non-contact principle:** project energy (light, sound, magnetic field) on the object and observe the reflected/transmitted energy to get 2-D slices and point clouds.",
+        "**Advantages:** no physical contact; fast digitizing of large volumes; good accuracy & resolution; detects colour; scans fine detail. **Disadvantages:** problems with coloured, transparent or reflective surfaces; lower accuracy.",
+        "**Laser scanning (active):** rotation of part or translation/rotation of laser; probe can reach deep concavities; high-resolution across the entire work volume.",
+        "**3-D photogrammetry (passive, stereo):** geometry from several photographs taken from different views; challenge = identifying matching pixels.",
+        "**Triangulation:** a light source is projected at a known angle θ; a photosensitive device (CCD) senses the reflected point. Baseline length **L** is known from calibration, so using θ, focal length **F** and image coordinate **P**, the position of the point is computed.",
+        "**Structured light:** pattern (point, sheet/line, strip or grid) projected at a known angle; image is analysed to compute coordinates. Sheet-of-light: slide moves in X, images indexed by k; triples **(i, j, k)** → world **(x, y, z)** via a calibration matrix.",
+        "**Sheet-of-light steps:** object positioning → light projection → image acquisition → profile extraction → coordinate calculation → point cloud → surface reconstruction. Limits: reflectivity, transparency, occlusion, calibration, ambient light.",
+        "**Interferometry (moiré):** structured patterns create shadow-moiré fringes; fringe spacing ∝ surface height → coordinates. Used for flatness/deformation.",
+        "**Time-of-flight (TOF):** measure time **t** for a laser pulse to travel to the object and back; **D = C × t / 2**; accuracy depends on pulse width, detector speed and timing resolution. Good for large distant objects (buildings, bridges); bulky, no texture, not for small parts.",
+        "**Camera systems:** very fast, multi-camera stereo possible, colour-insensitive, can scan tiny areas; but expensive, accuracy falls with distance, holes/steep angles give poor data, dust/oil/water disturb."
+      ]},
+    { id: "u2-transitive", title: "Non-optical, transmissive (CT/MRI) & destructive techniques", priority: 2, asked: ["N24", "M26 (CT/MRI)"],
+      why: "‘Transitive/transmissive techniques’ was an 8-marker in Nov 2024; CT/MRI reconstruction in May 2026.",
+      points: [
+        "**Non-optical:** distance measured from the time delay between transmitted and returned signal (e.g. sonar/ultrasound).",
+        "**Transmissive – Computerized Tomography (CT):** non-destructive 3-D view of internals; a series of 2-D X-ray cross-sections around one rotational axis; **512 × 512** elements per layer; slices → loops of points → voxels → B-Rep models. Disadvantages: radiation, slow, costly.",
+        "**MRI:** uses nuclear magnetic resonance of hydrogen protons; thin-section images in any direction without surgery; measures density of a specific nucleus and is **volumetric** (whole volume at once). CT & MRI give the finest resolution but are the most expensive.",
+        "**Ultrasound:** sound > 20 kHz; non-invasive real-time imaging of tissue.",
+        "**Destructive:** useful for small complex objects needing internal + external features: embed in resin → CNC mills a slice → CCD captures → software converts bitmap to edge-detected points → repeat. Slow and the original is destroyed. Needed for internal cavities, channels, ribs, wall thickness, internal defects.",
+        "**CT/MRI 3-D reconstruction in medicine:** images in **DICOM** (1993 standard for file format + transfer protocol); import into software (Mimics) → threshold → mask → region grow → Calculate 3D → export **STL**."
+      ]},
+    { id: "u2-software", title: "RE software classification & commercial packages", priority: 1, asked: ["N25", "M26"],
+      why: "Back-to-back 8-markers in Nov 2025 and May 2026.",
+      points: [
+        "No single RE software satisfies all RE needs; selection depends on the project.",
+        "**Classification by application (7 groups):** (1) hardware control, (2) CAD entity manipulation, (3) polygon manipulation, (4) polygon and NURBS surface construction, (5) 2-D scan-image processing and 3-D modelling, (6) 3-D inspection, (7) NURBS surface and solid modelling.",
+        "**Commercial examples:** Geomagic Studio / Design X, CopyCAD, Rapidform, PolyWorks, Paraform, ICEM Surf, Magics RP, MeshLab; parametric CAD: SolidWorks, CATIA, NX, Creo; analysis: ANSYS, Abaqus.",
+        "**Geomagic DesignX** = software for creating detailed 3-D models in RE (MCQ answer)."
+      ]},
+    { id: "u2-phases", title: "RE phases & stages; the 4-phase data-processing chain", priority: 2, asked: ["M26 (15m)", "MCQs"],
+      why: "Foundation for the 15-mark ‘fundamental RE operations’ answer.",
+      points: [
+        "**4 stages of an RE project:** (1) Data evaluation, (2) Data generation, (3) Design verification, (4) Design implementation.",
+        "**4 phases of RE (model building):** Digitizing → Reconstructing the 3-D CAD model → Reconstruction of missing parts → Tolerances & fits.",
+        "**4 phases of the RE data-processing chain:** **(1) Points & images → (2) Polygon → (3) Curve → (4) NURBS surface.**",
+        "**Point cloud:** set of vertices (X, Y, Z) representing the external surface; the basic output of a 3-D scanner.",
+        "**Curve phase:** CAD entities (curves, primitives) built from point clouds/polygons; simple parts → few points via contact probes; free-form parts → dense data via non-contact.",
+        "**NURBS:** one mathematical form for standard & free-form shapes, flexible, low memory, numerically stable, invariant under affine & perspective transforms, generalise B-splines and Bézier."
+      ]},
+    { id: "u2-operations", title: "Fundamental reverse engineering operations (15-mark answer)", priority: 1, asked: ["M26 (15m)"],
+      why: "Direct 15-marker in May 2026 – high chance of a variant. Learn the tree and sketch it.",
+      points: [
+        "**1. Points & images phase:** **1.1 Data registration** – align multiple scans (manual using ≥3 landmark points, then automatic fine-tuning by tolerance); **1.2 Data optimization** – noise & redundancy reduction, sampling points, identifying primitives.",
+        "**2. Polygon phase – 2.1 Optimizing polygon models:** noise reduction & cleaning; abnormal face cleaning (non-manifold, redundant, crossing faces); mesh refinement & decimation.",
+        "**2.2 Editing & controlling polygon models:** filling holes; defeaturing; edge detection & sharpening control; primitives fitting; polygon editing & remeshing (split, flip, contract edge, add triangle, remesh); boundary control & editing; basic polygon operations (Boolean, trim, shell, offset, thicken, cut, mirror, rotate, move, datum control).",
+        "**3. Curve phase:** create/modify curves for the NURBS network.",
+        "**4. NURBS surface phase:** fit NURBS surfaces from curve network or polygon mesh → final CAD-CAM-CAE output.",
+        "**Quality of a mesh** depends on triangle shape – ideal = equilateral triangles; remeshing optimizes it."
+      ]}
+  ],
+  questions: [
+    { q: "List the various contact and non-contact types of RE measurement systems and explain any one with a neat sketch.", marks: 15, asked: ["N24 (Part C)"], prob: "High", refs: ["u2-classification", "u2-contact", "u2-optical"],
+      outline: ["Draw classification tree (contact / non-contact optical-non-optical-transmissive / destructive).", "Pick CMM (touch-trigger) or laser triangulation; sketch + working.", "Advantages & disadvantages of both families.", "Comparison table."] },
+    { q: "List the various classifications of reverse engineering measuring devices.", marks: 8, asked: ["J25", "N25"], prob: "Very high", refs: ["u2-classification"],
+      outline: ["Contact / non-contact / destructive tree.", "One line for each leaf with example.", "Comparison table."] },
+    { q: "Briefly discuss any one optical technique of reverse-engineering hardware.", marks: 8, asked: ["J25"], prob: "High", refs: ["u2-optical"],
+      outline: ["Choose triangulation or structured light.", "Principle + diagram (L, θ, F).", "Advantages/limitations."] },
+    { q: "Discuss the classification of reverse engineering software.", marks: 8, asked: ["N25", "M26"], prob: "Very high", refs: ["u2-software"],
+      outline: ["Say no single software does everything.", "7 application groups.", "Examples against each group.", "Link to 4 phases (points → polygon → curve → NURBS)."] },
+    { q: "Explain briefly about the transitive (transmissive) techniques.", marks: 8, asked: ["N24"], prob: "Medium", refs: ["u2-transitive"],
+      outline: ["CT principle (X-ray slices, voxels, B-Rep).", "MRI principle.", "Advantages/disadvantages.", "Medical and industrial use."] },
+    { q: "Discuss in detail the fundamental reverse engineering operations with neat sketches.", marks: 15, asked: ["M26 (Part C)"], prob: "High", refs: ["u2-operations", "u2-phases"],
+      outline: ["Draw 4-phase chain.", "Registration, optimization.", "Polygon optimization & editing operations.", "Curve & NURBS phase, NURBS advantages."] },
+    { q: "Explain the reconstruction of CT/MRI images.", marks: 8, asked: ["M26"], prob: "Medium", refs: ["u2-transitive"],
+      outline: ["Principle of CT and MRI.", "DICOM import → threshold → region grow → 3-D → STL.", "Advantages in surgical planning.", "Mimics case (226 threshold)."] },
+    { q: "Briefly explain, with a case study, data capturing with a Faro arm laser scanner.", marks: 8, asked: ["M26"], prob: "Medium", refs: ["u2-contact"],
+      outline: ["FARO arm: 6/7 joints, encoders, 20 ft reach, laser-scanner head.", "Steps: calibrate → scan → point cloud → mesh → CAD.", "Use cases: large/awkward equipment, inspection.", "Link to a case (cranial or automotive) for the ‘case study’ marks."] }
+  ],
+  mcqs: [
+    { q: "Choose a contact method measurement device.", o: ["Sonar wave", "Coordinate measuring machine", "Structured-light pattern", "Laser scanner"], a: 1, e: "CMM is the standard contact device.", tag: "PYQ ×4" },
+    { q: "Which of the following is a contact method of measurement?", o: ["Laser scanning", "Coordinate measuring machine (CMM)", "Structured-light scanning", "Photogrammetry"], a: 1, e: "CMM with touch-trigger probe.", tag: "PYQ ×4" },
+    { q: "Which technique uses light to measure physical properties of an object without direct contact?", o: ["Vernier caliper", "CMM", "Laser scanning", "Ultrasonic"], a: 2, e: "Laser scanning is an optical non-contact method.", tag: "PYQ N24" },
+    { q: "Which non-contact technique can be used to measure the surface profile of an object?", o: ["Ultrasonic", "Time of flight", "CMM", "Laser scanner"], a: 3, e: "Laser scanner (non-contact optical).", tag: "PYQ ×2" },
+    { q: "______ is a method that employs locations and angles between light sources and photosensitive devices (CCD) to calculate coordinates.", o: ["Triangulation", "Time of flight", "Shape from shading", "CMM"], a: 0, e: "Triangulation uses baseline L and angle θ.", tag: "PYQ J25" },
+    { q: "Which point-capture device is most suitable for highly reflective surfaces?", o: ["Contact probe", "Photogrammetry", "Structured-light scanner", "Laser scanner"], a: 0, e: "Contact methods need no anti-reflection treatment.", tag: "PYQ N24" },
+    { q: "The time-of-flight distance formula is ______.", o: ["D = C × t", "D = C × t / 2", "D = C / t", "D = 2C / t"], a: 1, e: "Pulse travels to the object and back, so divide by 2.", tag: "Notes" },
+    { q: "TOF scanners are best suited for ______.", o: ["Small gears", "Large distant objects like buildings and bridges", "Soft rubber parts", "Dental models"], a: 1, e: "Bulky and no texture – best for large objects.", tag: "Notes" },
+    { q: "The final outputs of the RE data-processing chain can be ______.", o: ["Text and sound", "Polygons or NURBS", "Only G-code", "Only point clouds"], a: 1, e: "Polygon models or NURBS surfaces.", tag: "Notes" },
+    { q: "NURBS stands for ______.", o: ["Non-Uniform Rational B-Splines", "Normal Uniform Random B-Surfaces", "Non-Unified Regular Bézier Splines", "New Unit Reference B-Surface"], a: 0, e: "Standard definition.", tag: "Notes" },
+    { q: "The four phases of the RE data-processing chain are ______.", o: ["Points, polygon, curve, NURBS", "Scan, print, cut, polish", "Mesh, STL, slice, build", "Draw, extrude, fillet, shell"], a: 0, e: "Points & images → polygon → curve → NURBS surface.", tag: "Notes" },
+    { q: "Which operation is fundamental to reverse engineering in mechanical design?", o: ["Creating new components", "Decomposing assemblies into their components", "Enhancing durability of components", "Modifying existing components"], a: 1, e: "RE decomposes/analyses existing assemblies.", tag: "PYQ ×2" },
+    { q: "Which software is primarily used for creating detailed 3-D models in reverse engineering?", o: ["Geomagic DesignX", "CRM software", "CAM software", "ERP software"], a: 0, e: "Geomagic Design X.", tag: "PYQ N24" },
+    { q: "Data registration is used to ______.", o: ["Remove colour", "Align multiple point clouds into a common coordinate system", "Print the model", "Compress STL"], a: 1, e: "Manual landmark alignment followed by automatic fine-tuning.", tag: "Notes" },
+    { q: "A touch-trigger probe must be recalibrated ______.", o: ["Every year", "After every physical change of probe or collision", "Never", "Only for soft materials"], a: 1, e: "Calibration spheres are used.", tag: "Notes" },
+    { q: "The FARO arm normally has ______ rotary joints.", o: ["3", "6 or 7", "12", "1"], a: 1, e: "Same kinematics as an articulated robot arm.", tag: "Notes" },
+    { q: "Which is an advantage of contact methods?", o: ["No surface treatment for reflection needed", "Fast scanning of soft rubber", "Colour detection", "No calibration needed"], a: 0, e: "Insensitive to colour/transparency.", tag: "Notes" },
+    { q: "Which medical imaging standard defines file format and transfer protocol?", o: ["STL", "DICOM", "IGES", "JPEG"], a: 1, e: "DICOM, established 1993.", tag: "PYQ ×2" },
+    { q: "In reconstruction of human organs from medical images, the data used is ______.", o: ["CT-data set only", "CT/MRI data in DICOM format", "Cloud points only", "X-ray images only"], a: 1, e: "CT/MRI in DICOM.", tag: "PYQ J25" },
+    { q: "Which technique removes thin slices of the object and images each one?", o: ["Destructive method", "Photogrammetry", "Structured light", "TOF"], a: 0, e: "CNC milling + CCD imaging; the original is destroyed.", tag: "Notes" },
+    { q: "Which of these is a disadvantage of non-contact methods?", o: ["Contact pressure distorts parts", "Problems with transparent/reflective surfaces", "Very slow", "Cannot scan large volumes"], a: 1, e: "Optical methods struggle with shiny/transparent surfaces.", tag: "Notes" },
+    { q: "In sheet-of-light scanning, the triples (i, j, k) are converted to world coordinates using ______.", o: ["Calibration matrix", "A ruler", "STL file", "Wax"], a: 0, e: "(i, j) pixel, k = scan position index.", tag: "Notes" },
+    { q: "Which mesh defect has faces sharing three or more edges?", o: ["Non-manifold faces", "Redundant faces", "Crossing faces", "Hole"], a: 0, e: "Manifold topology allows two faces per edge.", tag: "Notes" },
+    { q: "Ideal triangles for a perfect polygon mesh are ______.", o: ["Right-angled", "Equilateral", "Obtuse", "Random"], a: 1, e: "Mesh quality depends on triangle shape.", tag: "Notes" },
+    { q: "MRI differs from CT because MRI ______.", o: ["Uses X-rays", "Measures the density of a specific nucleus and is volumetric", "Is cheaper", "Cannot image soft tissue"], a: 1, e: "Hydrogen nuclei; whole volume interrogated at once.", tag: "Notes" }
+  ]
+});
